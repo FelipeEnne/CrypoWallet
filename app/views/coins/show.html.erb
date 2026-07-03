@@ -19,7 +19,7 @@
 
   <div class="form-group">
     <%= label_tag nil, @coin.class.human_attribute_name(:mining_type) %>
-    <%=  text_field_tag nil, @coin.mining_type.description , class:"form-control", disabled: true %>
+    <%=  text_field_tag nil, @coin.mining_type&.description, class:"form-control", disabled: true %>
   </div>
 
 

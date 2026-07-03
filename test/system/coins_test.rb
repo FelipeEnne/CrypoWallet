@@ -7,39 +7,39 @@ class CoinsTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit coins_url
-    assert_selector "h1", text: "Coins"
+    assert_selector "h1", text: "Moedas"
   end
 
   test "creating a Coin" do
     visit coins_url
-    click_on "New Coin"
+    click_on "Nova Moeda"
 
-    fill_in "Acronym", with: @coin.acronym
-    fill_in "Description", with: @coin.description
-    fill_in "Url image", with: @coin.url_image
-    click_on "Create Coin"
+    fill_in "Sigla", with: @coin.acronym
+    fill_in "Descrição", with: @coin.description
+    fill_in "URL da Imagem", with: @coin.url_image
+    click_on "Criar Moeda"
 
     assert_text "Coin was successfully created"
-    click_on "Back"
+    click_on "Voltar"
   end
 
   test "updating a Coin" do
     visit coins_url
-    click_on "Edit", match: :first
+    click_on "Editar", match: :first
 
-    fill_in "Acronym", with: @coin.acronym
-    fill_in "Description", with: @coin.description
-    fill_in "Url image", with: @coin.url_image
-    click_on "Update Coin"
+    fill_in "Sigla", with: @coin.acronym
+    fill_in "Descrição", with: @coin.description
+    fill_in "URL da Imagem", with: @coin.url_image
+    click_on "Atualizar Moeda"
 
     assert_text "Coin was successfully updated"
-    click_on "Back"
+    click_on "Voltar"
   end
 
   test "destroying a Coin" do
     visit coins_url
-    page.accept_confirm do
-      click_on "Destroy", match: :first
+    accept_confirm do
+      click_on "Apagar", match: :first
     end
 
     assert_text "Coin was successfully destroyed"

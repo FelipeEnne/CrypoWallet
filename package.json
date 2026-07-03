@@ -1,15 +1,30 @@
 {
   "name": "crypo_wallet",
   "private": true,
-  "dependencies": {
-    "bootstrap": "^4.4.1",
-    "jquery": "^3.4.1",
-    "notify-js-legacy": "^0.4.1",
-    "popper.js": "^1.16.1"
+  "scripts": {
+    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
+    "build:css:compile": "sass ./app/assets/stylesheets/application.bootstrap.scss:./app/assets/builds/application.css --no-source-map --load-path=node_modules",
+    "build:css:prefix": "postcss ./app/assets/builds/application.css --use=autoprefixer --output=./app/assets/builds/application.css",
+    "build:css": "npm run build:css:compile && npm run build:css:prefix",
+    "watch:css": "nodemon --watch ./app/assets/stylesheets/ --ext scss --exec \"npm run build:css\""
   },
-  "version": "1.0.0",
-  "main": "index.js",
-  "repository": "https://github.com/FelipeEnne/CrypoWallet.git",
-  "author": "FelipeEnne <felipeenne@gmail.com>",
-  "license": "MIT"
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@hotwired/turbo-rails": "^8.0.23",
+    "@popperjs/core": "^2.11.8",
+    "autoprefixer": "^10.5.2",
+    "bootstrap": "^5.3.8",
+    "jquery": "^3.7.1",
+    "nodemon": "^3.1.14",
+    "notify-js-legacy": "^0.4.1",
+    "postcss": "^8.5.16",
+    "postcss-cli": "^11.0.1",
+    "sass": "^1.101.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  },
+  "browserslist": [
+    "defaults"
+  ]
 }

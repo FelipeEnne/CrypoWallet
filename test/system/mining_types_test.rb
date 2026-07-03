@@ -7,37 +7,37 @@ class MiningTypesTest < ApplicationSystemTestCase
 
   test "visiting the index" do
     visit mining_types_url
-    assert_selector "h1", text: "Mining Types"
+    assert_selector "h1", text: "Tipos de Mineração"
   end
 
   test "creating a Mining type" do
     visit mining_types_url
-    click_on "New Mining Type"
+    click_on "Novo Tipo de Mineração"
 
-    fill_in "Acronym", with: @mining_type.acronym
-    fill_in "Description", with: @mining_type.description
-    click_on "Create Mining type"
+    fill_in "Sigla", with: @mining_type.acronym
+    fill_in "Descrição", with: @mining_type.description
+    click_on "Criar Tipo de Mineração"
 
     assert_text "Mining type was successfully created"
-    click_on "Back"
+    click_on "Voltar"
   end
 
   test "updating a Mining type" do
     visit mining_types_url
-    click_on "Edit", match: :first
+    click_on "Editar", match: :first
 
-    fill_in "Acronym", with: @mining_type.acronym
-    fill_in "Description", with: @mining_type.description
-    click_on "Update Mining type"
+    fill_in "Sigla", with: @mining_type.acronym
+    fill_in "Descrição", with: @mining_type.description
+    click_on "Atualizar Tipo de Mineração"
 
     assert_text "Mining type was successfully updated"
-    click_on "Back"
+    click_on "Voltar"
   end
 
   test "destroying a Mining type" do
     visit mining_types_url
-    page.accept_confirm do
-      click_on "Destroy", match: :first
+    accept_confirm do
+      click_on "Apagar", match: :first
     end
 
     assert_text "Mining type was successfully destroyed"

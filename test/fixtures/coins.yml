@@ -1,11 +1,13 @@
-# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  description: MyString
-  acronym: MyString
-  url_image: MyString
+  description: Bitcoin
+  acronym: BTC
+  url_image: https://example.com/btc.png
+  mining_type: one
 
 two:
-  description: MyString
-  acronym: MyString
-  url_image: MyString
+  description: Ethereum
+  acronym: ETH
+  url_image: https://example.com/eth.png
+  mining_type: two
